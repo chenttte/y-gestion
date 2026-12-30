@@ -194,8 +194,9 @@ const appShots = [
 
 const plans = [
   { name: "Básico", price: "250.000", who: "Juntas y aguaterías pequeñas que empiezan a dejar el papel.", users: "Hasta 500 usuarios", rec: false, lead: "", items: ["Padrón de socios y conexiones", "Lecturas", "Facturación", "Cobranzas", "Soporte y actualizaciones"] },
-  { name: "Estándar", price: "400.000", who: "Organizaciones en crecimiento que necesitan más control.", users: "Hasta 2.000 usuarios", rec: true, lead: "Todo lo del Básico, más:", items: ["App móvil para lecturistas", "Órdenes de trabajo: cortes, reconexiones y reclamos", "Reportes avanzados", "Soporte prioritario"] },
-  { name: "Premium", price: "600.000", who: "Proveedores grandes y cooperativas de agua.", users: "Usuarios ilimitados", rec: false, lead: "Todo lo del Estándar, más:", items: ["Portal de consulta para usuarios", "Indicadores gerenciales", "Módulos de Ventas, Cobros, Compras, Pagos y Stock", "Capacitación por área"] },
+  { name: "Estándar", price: "400.000", who: "Organizaciones en crecimiento que necesitan más control.", users: "Hasta 1.500 usuarios", rec: true, lead: "Todo lo del Básico, más:", items: ["App móvil para lecturistas", "Órdenes de trabajo: cortes, reconexiones y reclamos", "Reportes avanzados", "Soporte prioritario"] },
+  { name: "Premium", price: "600.000", who: "Proveedores grandes y cooperativas de agua.", users: "Hasta 2.500 usuarios", rec: false, lead: "Todo lo del Estándar, más:", items: ["Portal de consulta para usuarios", "Indicadores gerenciales", "Módulos de Ventas, Cobros, Compras, Pagos y Stock", "Capacitación por área"] },
+  { name: "A medida", price: null, who: "Más de 2.500 usuarios o módulos adicionales.", users: "Según su cantidad de usuarios", rec: false, lead: "Módulos que puede sumar:", items: ["Bancos", "Facturación electrónica", "Contabilidad"] },
 ];
 
 const extraModules = [
@@ -386,28 +387,34 @@ function Index() {
           <Heading label="Precios" title="Una mensualidad según el tamaño de la Junta" light center>
             Precios mensuales en la nube, con hosting, copias de seguridad, soporte y actualizaciones incluidos.
           </Heading>
-          <div className="grid items-start gap-5 md:grid-cols-3">
+          <div className="grid items-start gap-5 md:grid-cols-2 xl:-mx-14 xl:grid-cols-4">
             {plans.map((p) => (
-              <div key={p.name} className={`flex h-full flex-col rounded-[1.75rem] p-7 ${p.rec ? "bg-primary text-white shadow-[0_0_0_4px_rgb(124_192_255/0.35)]" : "bg-white text-foreground"}`}>
+              <div key={p.name} className={`flex h-full flex-col rounded-[1.75rem] p-7 xl:p-6 ${p.rec ? "bg-primary text-white shadow-[0_0_0_4px_rgb(124_192_255/0.35)]" : "bg-white text-foreground"}`}>
                 <div className="flex items-center justify-between">
                   <h3 className={`font-display text-2xl font-bold ${p.rec ? "" : "text-ink"}`}>{p.name}</h3>
                   {p.rec && <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-primary">Recomendado</span>}
                 </div>
                 <p className={`mt-1.5 text-[15px] ${p.rec ? "text-white/85" : "text-muted-foreground"}`}>{p.who}</p>
                 <p className={`mt-6 font-display ${p.rec ? "" : "text-ink"}`}>
-                  <span className="text-lg font-semibold">Gs.</span> <span className="text-[2.6rem] font-bold leading-none">{p.price}</span>
-                  <span className={`font-sans ${p.rec ? "text-white/85" : "text-muted-foreground"}`}> / mes</span>
+                  {p.price ? (
+                    <>
+                      <span className="text-lg font-semibold">Gs.</span> <span className="text-[2.6rem] font-bold leading-none xl:text-[2.2rem]">{p.price}</span>
+                      <span className={`font-sans ${p.rec ? "text-white/85" : "text-muted-foreground"}`}> / mes</span>
+                    </>
+                  ) : (
+                    <span className="text-[2.6rem] font-bold leading-none xl:text-[2.2rem]">A cotizar</span>
+                  )}
                 </p>
                 <p className={`mt-1 text-sm font-bold ${p.rec ? "" : "text-ink"}`}>{p.users}</p>
                 {p.lead && <p className="mt-6 text-sm font-bold">{p.lead}</p>}
                 <ul className={`${p.lead ? "mt-3" : "mt-6"} flex-1 space-y-2.5 text-[15px]`}>{p.items.map((x) => <Item key={x} light={p.rec}>{x}</Item>)}</ul>
-                <a href={waLink(`Hola, me interesa el plan ${p.name} de Y-Gestión.`)} target="_blank" rel="noopener" className={`${p.rec ? btnWhite : btnSoft} mt-8 text-primary`}>
-                  Consultar plan {p.name}
+                <a href={waLink(p.price ? `Hola, me interesa el plan ${p.name} de Y-Gestión.` : "Hola, quisiera cotizar un plan a medida de Y-Gestión.")} target="_blank" rel="noopener" className={`${p.rec ? btnWhite : btnSoft} mt-8 text-primary`}>
+                  {p.price ? `Consultar plan ${p.name}` : "Pedir cotización"}
                 </a>
               </div>
             ))}
           </div>
-          <div className="mt-6 rounded-[1.5rem] bg-white/10 px-6 py-5 text-center md:flex md:items-center md:justify-between md:gap-8 md:text-left">
+          <div className="mt-6 rounded-[1.5rem] bg-white/10 xl:-mx-14 px-6 py-5 text-center md:flex md:items-center md:justify-between md:gap-8 md:text-left">
             <p className="font-display text-xl font-bold">Instalación: desde Gs. {INSTALL_FEE}, pago único</p>
             <p className="mt-1 text-white/80 md:mt-0 md:text-right">
               {INSTALL_NOTE}. Incluye carga del padrón, configuración de tarifas y capacitación.
