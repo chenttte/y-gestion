@@ -6,6 +6,6 @@ export const PHONE = "+595 982 976 423";
 export const PHONE_LOCAL = "0982 976 423";
 export const EMAIL = "ventas@vemabe.com";
 
-export function waLink(msg = "Hola, quisiera más información sobre el sistema para Juntas de Saneamiento.") {
+export function waLink(msg = "Hola, quisiera más información sobre Y-Gestión.") {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
